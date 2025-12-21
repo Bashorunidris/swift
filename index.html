@@ -944,7 +944,7 @@
     }
 
     .hero-title {
-        font-size: 3.5rem;
+        font-size: clamp(1.8rem, 7vw, 3.5rem);
         font-weight: 900;
         margin-bottom: var(--spacing-sm);
         line-height: 1.1;
@@ -952,7 +952,7 @@
     }
 
     .hero-description {
-        font-size: 1.25rem;
+        font-size: clamp(0.95rem, 3vw, 1.25rem);
         color: var(--text-secondary);
         margin-bottom: var(--spacing-md);
         max-width: 600px;
@@ -1199,12 +1199,14 @@
         display: flex;
         align-items: center;
         gap: 4px;
-        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: all 0.15s ease;
         padding: 6px 10px;
         border-radius: 6px;
         -webkit-tap-highlight-color: transparent;
         user-select: none;
         cursor: pointer;
+        border: none;
+        background: transparent;
     }
 
     .read-more:active {
@@ -1220,7 +1222,11 @@
     .read-more svg {
         width: 14px;
         height: 14px;
-        transition: transform 0.2s ease;
+        transition: transform 0.15s ease;
+    }
+    
+    .read-more:hover svg {
+        transform: translateX(3px);
     }
 
     /* ===================================
@@ -1239,7 +1245,7 @@
         z-index: 2000;
         align-items: center;
         justify-content: center;
-        animation: fadeIn 0.3s ease forwards;
+        animation: fadeIn 0.25s ease forwards;
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
     }
@@ -1256,6 +1262,17 @@
 
     .modal.active {
         display: flex;
+    }
+    
+    .modal.active::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        cursor: pointer;
     }
 
     @media (max-width: 480px) {
@@ -1274,14 +1291,15 @@
         max-height: 90vh;
         overflow-y: auto;
         position: relative;
-        animation: modalSlideUp 0.4s ease;
+        animation: modalSlideUp 0.3s ease;
         will-change: transform, opacity;
+        transform: translateZ(0);
     }
 
     @keyframes modalSlideUp {
         from {
             opacity: 0;
-            transform: translateY(50px) scale(0.95);
+            transform: translateY(40px) scale(0.97);
         }
 
         to {
@@ -1343,10 +1361,10 @@
 
     .close-modal {
         position: absolute;
-        top: var(--spacing-md);
-        right: var(--spacing-md);
-        width: 32px;
-        height: 32px;
+        top: 12px;
+        right: 12px;
+        width: 36px;
+        height: 36px;
         background: var(--bg-tertiary);
         border: 1px solid var(--border);
         border-radius: 50%;
@@ -1356,15 +1374,22 @@
         font-size: 1.5rem;
         color: var(--text-secondary);
         cursor: pointer;
-        transition: var(--transition-base);
-        z-index: 10;
+        transition: all 0.2s ease;
+        z-index: 100;
+        flex-shrink: 0;
+        padding: 0;
+        line-height: 1;
     }
 
     .close-modal:hover {
         background: var(--primary);
         color: white;
         border-color: var(--primary);
-        transform: rotate(90deg);
+        transform: rotate(90deg) scale(1.1);
+    }
+    
+    .close-modal:active {
+        transform: rotate(90deg) scale(0.95);
     }
 
     .login-container,
@@ -2391,6 +2416,9 @@
         padding: var(--spacing-xl);
         text-align: center;
         transition: var(--transition-base);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
     }
 
     .union-card:hover {
@@ -2400,9 +2428,10 @@
     }
 
     .union-avatar {
-        margin: 0 auto var(--spacing-md);
-        width: 100px;
-        height: 100px;
+        margin: 0 auto var(--spacing-lg);
+        width: 120px;
+        height: 120px;
+        flex-shrink: 0;
     }
 
     .avatar-placeholder {
@@ -2413,32 +2442,85 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 2rem;
+        font-size: 2.5rem;
         font-weight: 700;
         color: white;
+        box-shadow: var(--shadow-lg);
+    }
+    
+    .avatar-placeholder img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
     }
 
     .union-card h3 {
-        font-size: 1.5rem;
+        font-size: 1.4rem;
         margin-bottom: var(--spacing-xs);
+        color: var(--text-primary);
     }
 
     .union-role {
         color: var(--primary);
         font-weight: 600;
         margin-bottom: var(--spacing-md);
+        font-size: 0.95rem;
     }
 
     .union-bio {
         color: var(--text-secondary);
         line-height: 1.6;
         margin-bottom: var(--spacing-md);
+        display: none;
+    }
+
+    .union-contact {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-sm);
     }
 
     .union-contact a {
         color: var(--secondary);
-        text-decoration: underline;
+        text-decoration: none;
         font-size: 0.9rem;
+        transition: var(--transition-base);
+        padding: 0.5rem;
+        border-radius: 8px;
+    }
+    
+    .union-contact a:hover {
+        background: rgba(94, 96, 206, 0.1);
+        text-decoration: underline;
+    }
+    
+    .union-socials {
+        display: flex;
+        gap: var(--spacing-md);
+        justify-content: center;
+        margin-top: var(--spacing-md);
+    }
+    
+    .social-link {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(94, 96, 206, 0.1);
+        border-radius: 50%;
+        color: var(--secondary);
+        transition: var(--transition-base);
+        cursor: pointer;
+        text-decoration: none;
+    }
+    
+    .social-link:hover {
+        background: var(--primary);
+        color: white;
+        transform: translateY(-3px);
     }
 
     /* ===================================
@@ -2904,8 +2986,7 @@
                 <div class="hero-content">
                     <div class="hero-badge">Breaking News</div>
                     <h2 class="hero-title" id="heroTitle">Welcome to Swift News</h2>
-                    <p class="hero-description" id="heroDescription">Stay updated with the latest news from your Student
-                        Union Welfare Director</p>
+                    
                     <div class="hero-meta">
                         <span id="heroDate">Today</span>
                         <span class="dot">•</span>
@@ -3066,26 +3147,65 @@
             <div class="union-grid">
                 <div class="union-card">
                     <div class="union-avatar">
-                        <div class="avatar-placeholder">WD</div>
+                        <div class="avatar-placeholder">
+                            <img src="https://i.ibb.co/XZGYhKZL/IMG-20251221-WA0037.jpg" alt="Comrade Adepegba Aderemilekun Adedotun">
+                        </div>
                     </div>
-                    <h3>Welfare Director</h3>
-                    <p class="union-role">Chief Welfare Officer</p>
-                    <p class="union-bio">Responsible for student welfare, mental health support, and campus wellbeing
-                        initiatives.</p>
+                    <h3>Comrade Adepegba Aderemilekun Adedotun</h3>
+                    <p class="union-role">36th LASU Student Union Welfare Director (Ojo Main Campus)</p>
                     <div class="union-contact">
-                        <a href="mailto:welfare@union.edu">welfare@union.edu</a>
+                        <a href="mailto:adepegbaaderemi5@gmail.com">📧 adepegbaaderemi5@gmail.com</a>
+                    </div>
+                    <div class="union-socials">
+                        <a href="#" class="social-link" title="Twitter">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" title="LinkedIn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" title="Instagram">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                                <circle cx="17.5" cy="6.5" r="1.5"></circle>
+                            </svg>
+                        </a>
                     </div>
                 </div>
 
                 <div class="union-card">
                     <div class="union-avatar">
-                        <div class="avatar-placeholder">MR.P</div>
+                        <div class="avatar-placeholder">PR</div>
                     </div>
                     <h3>President</h3>
                     <p class="union-role">Union President</p>
-                    <p class="union-bio">Leads the student union and represents students at university level.</p>
                     <div class="union-contact">
-                        <a href="mailto:president@union.edu">president@union.edu</a>
+                        <a href="mailto:president@union.edu">📧 president@union.edu</a>
+                    </div>
+                    <div class="union-socials">
+                        <a href="#" class="social-link" title="Twitter">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" title="LinkedIn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" title="Instagram">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                                <circle cx="17.5" cy="6.5" r="1.5"></circle>
+                            </svg>
+                        </a>
                     </div>
                 </div>
 
@@ -3095,9 +3215,28 @@
                     </div>
                     <h3>Vice President</h3>
                     <p class="union-role">Deputy Leader</p>
-                    <p class="union-bio">Supports presidential duties and manages academic affairs.</p>
                     <div class="union-contact">
-                        <a href="mailto:vicepresident@union.edu">vicepresident@union.edu</a>
+                        <a href="mailto:vicepresident@union.edu">📧 vicepresident@union.edu</a>
+                    </div>
+                    <div class="union-socials">
+                        <a href="#" class="social-link" title="Twitter">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" title="LinkedIn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" title="Instagram">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                                <circle cx="17.5" cy="6.5" r="1.5"></circle>
+                            </svg>
+                        </a>
                     </div>
                 </div>
 
@@ -3107,9 +3246,28 @@
                     </div>
                     <h3>Treasurer</h3>
                     <p class="union-role">Financial Officer</p>
-                    <p class="union-bio">Manages student union finances and budget allocation.</p>
                     <div class="union-contact">
-                        <a href="mailto:treasurer@union.edu">treasurer@union.edu</a>
+                        <a href="mailto:treasurer@union.edu">📧 treasurer@union.edu</a>
+                    </div>
+                    <div class="union-socials">
+                        <a href="#" class="social-link" title="Twitter">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" title="LinkedIn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" title="Instagram">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                                <circle cx="17.5" cy="6.5" r="1.5"></circle>
+                            </svg>
+                        </a>
                     </div>
                 </div>
 
@@ -3119,21 +3277,59 @@
                     </div>
                     <h3>Sports Officer</h3>
                     <p class="union-role">Athletics Coordinator</p>
-                    <p class="union-bio">Oversees sports clubs, athletic events, and competitions.</p>
                     <div class="union-contact">
-                        <a href="mailto:sports@union.edu">sports@union.edu</a>
+                        <a href="mailto:sports@union.edu">📧 sports@union.edu</a>
+                    </div>
+                    <div class="union-socials">
+                        <a href="#" class="social-link" title="Twitter">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" title="LinkedIn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" title="Instagram">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                                <circle cx="17.5" cy="6.5" r="1.5"></circle>
+                            </svg>
+                        </a>
                     </div>
                 </div>
 
                 <div class="union-card">
                     <div class="union-avatar">
-                        <div class="avatar-placeholder">SO</div>
+                        <div class="avatar-placeholder">SS</div>
                     </div>
                     <h3>Social Secretary</h3>
                     <p class="union-role">Events Coordinator</p>
-                    <p class="union-bio">Plans and organizes social events, parties, and gatherings.</p>
                     <div class="union-contact">
-                        <a href="mailto:social@union.edu">social@union.edu</a>
+                        <a href="mailto:social@union.edu">📧 social@union.edu</a>
+                    </div>
+                    <div class="union-socials">
+                        <a href="#" class="social-link" title="Twitter">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" title="LinkedIn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" title="Instagram">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                                <circle cx="17.5" cy="6.5" r="1.5"></circle>
+                            </svg>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -3623,14 +3819,14 @@
                                 ${news.comments ? news.comments.length : 0}
                             </span>
                         </div>
-                        <span class="read-more">
+                        <button class="read-more" onclick="event.stopPropagation(); openNewsDetail('${news.id}')">
                             Read more
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <line x1="5" y1="12" x2="19" y2="12"></line>
                                 <polyline points="12 5 19 12 12 19"></polyline>
                             </svg>
-                        </span>
-                    </div>
+                        </button>
+                        </div>
                 </div>
             </div>
         `;
