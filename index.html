@@ -349,14 +349,15 @@
    ================================== */
 
     .main-header {
-        position: sticky;
-        top: 0;
-        background: rgba(10, 10, 15, 0.95);
-        backdrop-filter: blur(20px);
-        border-bottom: 1px solid var(--border);
-        z-index: 1000;
-        animation: slideDown 0.5s ease;
-    }
+         position: sticky;
+         top: 0;
+         background: rgba(10, 10, 15, 0.95);
+         backdrop-filter: blur(20px);
+         border-bottom: 1px solid var(--border);
+         z-index: 1000;
+         animation: slideDown 0.5s ease;
+         width: 100%;
+     }
 
     @keyframes slideDown {
         from {
@@ -371,15 +372,17 @@
     }
 
     .header-content {
-        max-width: 1400px;
-        margin: 0 auto;
-        padding: var(--spacing-sm) var(--spacing-sm);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--spacing-sm);
-        flex-wrap: wrap;
-    }
+         max-width: 1400px;
+         margin: 0 auto;
+         padding: var(--spacing-sm) var(--spacing-sm);
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         gap: var(--spacing-sm);
+         flex-wrap: wrap;
+         position: relative;
+         width: 100%;
+     }
 
     .header-logos {
         display: flex;
@@ -517,32 +520,97 @@
         width: 300px;
     }
 
+    .hamburger-menu {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+    }
+
+    .hamburger-menu span {
+        width: 24px;
+        height: 2px;
+        background: var(--text-primary);
+        border-radius: 2px;
+        transition: var(--transition-base);
+    }
+
+    .hamburger-menu.active span:nth-child(1) {
+        transform: rotate(45deg) translate(10px, 10px);
+    }
+
+    .hamburger-menu.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger-menu.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+    }
+
     /* ===================================
     Mobile Responsive Design (Mobile First)
     ================================== */
 
     @media (max-width: 640px) {
-        :root {
-            --spacing-lg: 1.5rem;
-            --spacing-md: 1rem;
-            --spacing-xl: 2rem;
-        }
+         :root {
+             --spacing-lg: 1.5rem;
+             --spacing-md: 1rem;
+             --spacing-xl: 2rem;
+         }
 
-        body {
-            font-size: 14px;
-        }
+         body {
+             font-size: 14px;
+         }
 
-        .header-content {
-            padding: var(--spacing-xs) var(--spacing-sm);
-        }
+         .header-content {
+             padding: var(--spacing-xs) var(--spacing-sm);
+             flex-wrap: wrap;
+         }
 
-        .logo {
-            font-size: 1.2rem;
-        }
+         .main-nav {
+             display: none;
+             position: fixed;
+             top: 56px;
+             left: 0;
+             right: 0;
+             background: var(--bg-dark);
+             border-bottom: 1px solid var(--border);
+             flex-direction: column;
+             width: 100%;
+             padding: var(--spacing-sm);
+             z-index: 999;
+         }
 
-        .logo-tagline {
-            font-size: 0.55rem;
-        }
+         .main-nav.active {
+             display: flex;
+         }
+
+         .nav-link {
+             width: 100%;
+             text-align: left;
+             padding: var(--spacing-sm);
+             border-radius: 6px;
+             margin: 0.25rem 0;
+         }
+
+         .nav-link:hover {
+             background: var(--bg-secondary);
+         }
+
+         .hamburger-menu {
+             display: flex;
+         }
+
+         .logo {
+             font-size: 1.2rem;
+         }
+
+         .logo-tagline {
+             font-size: 0.55rem;
+         }
 
         .search-box input {
             width: 100px;
@@ -777,6 +845,15 @@
 
         .main-nav {
             display: flex;
+            position: static;
+            background: none;
+            border: none;
+            width: auto;
+            padding: 0;
+        }
+
+        .hamburger-menu {
+            display: none;
         }
 
         .search-box input {
@@ -823,6 +900,15 @@
 
         .main-nav {
             display: flex;
+            position: static;
+            background: none;
+            border: none;
+            width: auto;
+            padding: 0;
+        }
+
+        .hamburger-menu {
+            display: none;
         }
 
         .news-grid {
@@ -2949,13 +3035,19 @@
                     <span class="logo-tagline">Student News</span>
                 </div>
 
-                <nav class="main-nav">
+                <nav class="main-nav" id="mainNav">
                     <button class="nav-link" onclick="filterNews('all')">All News</button>
                     <button class="nav-link" onclick="filterNews('announcement')">Announcements</button>
                     <button class="nav-link" onclick="filterNews('event')">Events</button>
                     <button class="nav-link" onclick="filterNews('welfare')">Welfare</button>
                     <button class="nav-link" onclick="showUnionInfo()">Student Union</button>
                 </nav>
+
+                <button class="hamburger-menu" id="hamburgerMenu" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
 
                 <div class="header-actions">
                     <div class="search-box">
@@ -3831,26 +3923,9 @@
             </div>
         `;
             }).join('');
-        }
-
-        function updateHeroSection() {
-            if (allNews.length === 0) return;
-
-            const latestNews = allNews[0];
-            document.getElementById('heroTitle').textContent = latestNews.title;
-            document.getElementById('heroDescription').textContent = latestNews.content.substring(0, 120) + '...';
-            document.getElementById('heroDate').textContent = formatDate(latestNews.createdAt.toDate ? latestNews.createdAt.toDate() : latestNews.createdAt);
-            document.getElementById('heroCategory').textContent = latestNews.category.toUpperCase();
-
-            const heroImage = document.getElementById('heroImage');
-            if (latestNews.mediaUrl && latestNews.mediaType !== 'text' && latestNews.mediaType !== 'link') {
-                heroImage.style.backgroundImage = `url(${latestNews.mediaUrl})`;
-                heroImage.style.backgroundSize = 'cover';
-                heroImage.style.backgroundPosition = 'center';
             }
-        }
 
-        function filterNews(category) {
+            function filterNews(category) {
             currentFilter = category;
 
             // Update filter buttons
@@ -4770,59 +4845,7 @@
             document.getElementById('registerContainer').style.display = 'none';
         }
 
-        function setupFormHandlers() {
-            // Login form
-            document.getElementById('loginForm').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const email = document.getElementById('loginEmail').value;
-                const password = document.getElementById('loginPassword').value;
 
-                try {
-                    await auth.signInWithEmailAndPassword(email, password);
-                    showToast('Successfully signed in!', 'success');
-                    closeLoginModal();
-                } catch (error) {
-                    showToast(error.message, 'error');
-                }
-            });
-
-            // Register form
-            document.getElementById('registerForm').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const name = document.getElementById('registerName').value;
-                const email = document.getElementById('registerEmail').value;
-                const password = document.getElementById('registerPassword').value;
-                const isAdmin = document.getElementById('isAdmin').checked || email === 'bashorunidris01@gmail.com';
-
-                try {
-                    const userCredential = await auth.createUserWithEmailAndPassword(email, password);
-                    const user = userCredential.user;
-
-                    // Store user data in Firestore
-                    await db.collection('users').doc(user.uid).set({
-                        displayName: name,
-                        email: email,
-                        isAdmin: isAdmin,
-                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                    });
-
-                    if (isAdmin) {
-                        showToast('Admin account created successfully!', 'success');
-                    } else {
-                        showToast('Account created successfully!', 'success');
-                    }
-                    closeLoginModal();
-                } catch (error) {
-                    showToast(error.message, 'error');
-                }
-            });
-
-            // Create post form
-            document.getElementById('createPostForm').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                await createPost();
-            });
-        }
 
         async function signOut() {
             try {
@@ -4988,13 +5011,16 @@
             if (allNews.length === 0) return;
 
             const latestNews = allNews[0];
-            document.getElementById('heroTitle').textContent = latestNews.title;
-            document.getElementById('heroDescription').textContent = latestNews.content.substring(0, 120) + '...';
-            document.getElementById('heroDate').textContent = formatDate(latestNews.createdAt.toDate ? latestNews.createdAt.toDate() : latestNews.createdAt);
-            document.getElementById('heroCategory').textContent = latestNews.category.toUpperCase();
-
+            const heroTitle = document.getElementById('heroTitle');
+            const heroDate = document.getElementById('heroDate');
+            const heroCategory = document.getElementById('heroCategory');
             const heroImage = document.getElementById('heroImage');
-            if (latestNews.mediaUrl && latestNews.mediaType !== 'text' && latestNews.mediaType !== 'link') {
+
+            if (heroTitle) heroTitle.textContent = latestNews.title;
+            if (heroDate) heroDate.textContent = formatDate(latestNews.createdAt.toDate ? latestNews.createdAt.toDate() : latestNews.createdAt);
+            if (heroCategory) heroCategory.textContent = latestNews.category.toUpperCase();
+
+            if (heroImage && latestNews.mediaUrl && latestNews.mediaType !== 'text' && latestNews.mediaType !== 'link') {
                 heroImage.style.backgroundImage = `url(${latestNews.mediaUrl})`;
                 heroImage.style.backgroundSize = 'cover';
                 heroImage.style.backgroundPosition = 'center';
@@ -5558,123 +5584,6 @@
             }
         }
 
-        function setupUploadArea() {
-            const uploadArea = document.getElementById('uploadArea');
-            const fileInput = document.getElementById('mediaFile');
-
-            uploadArea.addEventListener('click', () => {
-                if (selectedMediaType !== 'text' && selectedMediaType !== 'link') {
-                    fileInput.click();
-                }
-            });
-
-            fileInput.addEventListener('change', (e) => {
-                const file = e.target.files[0];
-                if (file) {
-                    handleFileUpload(file);
-                }
-            });
-
-            // Drag and drop
-            uploadArea.addEventListener('dragover', (e) => {
-                e.preventDefault();
-                uploadArea.style.borderColor = 'var(--primary)';
-            });
-
-            uploadArea.addEventListener('dragleave', () => {
-                uploadArea.style.borderColor = 'var(--border)';
-            });
-
-            uploadArea.addEventListener('drop', (e) => {
-                e.preventDefault();
-                uploadArea.style.borderColor = 'var(--border)';
-
-                const file = e.dataTransfer.files[0];
-                if (file) {
-                    handleFileUpload(file);
-                }
-            });
-        }
-
-        async function handleFileUpload(file) {
-            // Validate file size (50MB max)
-            const maxSize = 50 * 1024 * 1024;
-            if (file.size > maxSize) {
-                showToast('File size must be less than 50MB', 'error');
-                return;
-            }
-
-            // Show preview
-            const preview = document.getElementById('uploadPreview');
-            const reader = new FileReader();
-
-            reader.onload = (e) => {
-                if (file.type.startsWith('image/')) {
-                    preview.innerHTML = `<img src="${e.target.result}" style="width: 100%; max-height: 300px; object-fit: cover; border-radius: 8px;">`;
-                } else if (file.type.startsWith('video/')) {
-                    preview.innerHTML = `<video src="${e.target.result}" controls style="width: 100%; max-height: 300px; border-radius: 8px;"></video>`;
-                }
-            };
-
-            reader.readAsDataURL(file);
-
-            // Upload to Cloudinary
-            await uploadToCloudinary(file);
-        }
-
-        async function uploadToCloudinary(file) {
-            const progressDiv = document.getElementById('uploadProgress');
-            const progressFill = document.getElementById('progressFill');
-            const progressText = document.getElementById('progressText');
-
-            progressDiv.style.display = 'block';
-
-            const formData = new FormData();
-            formData.append('file', file);
-            formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
-
-            try {
-                const xhr = new XMLHttpRequest();
-
-                xhr.upload.addEventListener('progress', (e) => {
-                    if (e.lengthComputable) {
-                        const percentComplete = (e.loaded / e.total) * 100;
-                        progressFill.style.width = percentComplete + '%';
-                        progressText.textContent = `Uploading... ${Math.round(percentComplete)}%`;
-                    }
-                });
-
-                xhr.addEventListener('load', () => {
-                    if (xhr.status === 200) {
-                        const response = JSON.parse(xhr.responseText);
-                        uploadedMediaUrl = response.secure_url;
-                        progressText.textContent = 'Upload complete!';
-                        showToast('Media uploaded successfully!', 'success');
-
-                        setTimeout(() => {
-                            progressDiv.style.display = 'none';
-                            progressFill.style.width = '0%';
-                        }, 2000);
-                    } else {
-                        showToast('Upload failed. Please try again.', 'error');
-                        progressDiv.style.display = 'none';
-                    }
-                });
-
-                xhr.addEventListener('error', () => {
-                    showToast('Upload failed. Please try again.', 'error');
-                    progressDiv.style.display = 'none';
-                });
-
-                xhr.open('POST', CLOUDINARY_API_URL);
-                xhr.send(formData);
-
-            } catch (error) {
-                console.error('Upload error:', error);
-                showToast('Upload failed. Please try again.', 'error');
-                progressDiv.style.display = 'none';
-            }
-        }
 
         async function createPost() {
             if (!currentUser || !currentUser.isAdmin) {
@@ -5734,10 +5643,42 @@
         }
 
         // ===================================
-        // Admin Functions
-        // ===================================
+         // Mobile Menu Functions
+         // ===================================
 
-        function toggleAdminView() {
+         function toggleMobileMenu() {
+             const mainNav = document.getElementById('mainNav');
+             const hamburger = document.getElementById('hamburgerMenu');
+
+             if (mainNav && hamburger) {
+                 mainNav.classList.toggle('active');
+                 hamburger.classList.toggle('active');
+             }
+         }
+
+         function closeMobileMenu() {
+             const mainNav = document.getElementById('mainNav');
+             const hamburger = document.getElementById('hamburgerMenu');
+
+             if (mainNav && hamburger) {
+                 mainNav.classList.remove('active');
+                 hamburger.classList.remove('active');
+             }
+         }
+
+         // Close mobile menu when a nav link is clicked
+         document.addEventListener('DOMContentLoaded', () => {
+             const navLinks = document.querySelectorAll('.nav-link');
+             navLinks.forEach(link => {
+                 link.addEventListener('click', closeMobileMenu);
+             });
+         });
+
+         // ===================================
+         // Admin Functions
+         // ===================================
+
+         function toggleAdminView() {
             if (currentView === 'user') {
                 setView('admin');
             } else {
