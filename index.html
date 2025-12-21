@@ -728,6 +728,34 @@
             margin: var(--spacing-sm);
             max-width: calc(100vw - 2rem);
         }
+
+        .modal-logos-container {
+            width: 170px;
+            height: 170px;
+            padding: var(--spacing-md);
+            margin: 0 auto var(--spacing-sm);
+        }
+
+        .modal-logo {
+            height: 60px;
+            width: 60px;
+            padding: 8px;
+            border: 1.5px solid var(--border-light);
+        }
+
+        .modal-content {
+            max-width: 95vw;
+        }
+
+        .login-container,
+        .register-container {
+            padding: var(--spacing-lg) var(--spacing-md);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-xs);
+        }
     }
 
     @media (min-width: 641px) and (max-width: 1024px) {
@@ -755,6 +783,20 @@
 
         .stats-grid {
             grid-template-columns: repeat(2, 1fr);
+        }
+
+        .modal-logos-container {
+            width: 190px;
+            height: 190px;
+            padding: var(--spacing-lg);
+            margin: 0 auto var(--spacing-sm);
+        }
+
+        .modal-logo {
+            height: 65px;
+            width: 65px;
+            padding: 9px;
+            border: 1.5px solid var(--border-light);
         }
     }
 
@@ -794,6 +836,20 @@
 
         .union-grid {
             grid-template-columns: repeat(4, 1fr);
+        }
+
+        .modal-logos-container {
+            width: 230px;
+            height: 230px;
+            padding: var(--spacing-lg);
+            margin: 0 auto var(--spacing-md);
+        }
+
+        .modal-logo {
+            height: 70px;
+            width: 70px;
+            padding: 10px;
+            border: 2px solid var(--border-light);
         }
     }
 
@@ -1264,6 +1320,66 @@
         text-align: center;
         color: var(--text-secondary);
         margin-bottom: var(--spacing-lg);
+    }
+
+    /* Modal Logos Container - Circular */
+    .modal-logos-container {
+        position: relative;
+        width: 220px;
+        height: 220px;
+        margin: 0 auto var(--spacing-md);
+        padding: var(--spacing-lg);
+    }
+
+    .modal-logo {
+        position: absolute;
+        height: 70px;
+        width: 70px;
+        object-fit: contain;
+        filter: brightness(0.9) contrast(1.1);
+        transition: var(--transition-base);
+        opacity: 0.85;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        background: var(--bg-tertiary);
+        border: 2px solid var(--border-light);
+        border-radius: 50%;
+        padding: 10px;
+        box-shadow: 0 4px 12px rgba(255, 45, 85, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-logo:nth-child(1) {
+        top: 10%;
+    }
+
+    .modal-logo:nth-child(2) {
+        left: 85%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .modal-logo:nth-child(3) {
+        left: 50%;
+        top: 85%;
+        transform: translate(-50%, -50%);
+    }
+
+    .modal-logo:nth-child(4) {
+        left: 15%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .modal-logo:hover {
+        filter: brightness(1) contrast(1.2);
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.15);
+        border-color: var(--primary);
+        box-shadow: 0 0 20px rgba(255, 45, 85, 0.4);
     }
 
     .auth-form {
@@ -2261,6 +2377,12 @@
         letter-spacing: 0.05em;
     }
 
+    .footer-textcolor {
+        color: #30D158;
+        font-weight: 700;
+        font-size: 1rem;
+    }
+
     .footer-brand {
         color: var(--primary);
         font-weight: 700;
@@ -2463,15 +2585,34 @@
         <div class="loading-content">
             <div class="swift-logo-loader">
                 <div class="logos-container">
-                    <img src="https://i.ibb.co/nMzjGCkH/images-7.jpg" alt="Logo 1" class="logo-item">
-                    <img src="https://i.ibb.co/hxK7Y2PR/Screenshot-20251218-084341-Whats-App.jpg" alt="Logo 2"
-                        class="logo-item">
+                    <img src="https://i.ibb.co/HMbBMrF/IMG-20251221-WA0031.jpg" alt="Logo 1" class="logo-item">
+
                     <img src="https://i.ibb.co/qY1HQt95/1000034835-removebg-preview.png" alt="Logo 3" class="logo-item">
-                   
+                    <img src="https://i.ibb.co/nMzjGCkH/images-7.jpg" alt="Logo 2" class="logo-item">
                 </div>
 
                 <span class="swift-text">Swift</span>
                 <div class="loading-bar"></div>
+            </div>
+            <div class="footer-content">
+                <span class="footer-text">POWERED BY</span>
+                <div class="footer-logo-section">
+                    <img src="https://i.ibb.co/qY1HQt95/1000034835-removebg-preview.png" alt="Rewarder Logo"
+                        class="footer-logo">
+                    <span class="footer-brand">REWARDER</span>
+                </div>
+
+                <div class="footer-ismartdc-section">
+                    <span class="footer-text">COMRADE: ADEPEGBA ADEREMIKEKUN ADEDOTUN </span>
+
+                    <span class="footer-text">(</span>
+
+                    <span class="footer-textcolor">RIMEX_PUSHING </span>
+                    <span class="footer-text">)</span>
+
+                </div>
+                <span class="footer-text">THE 36TH LASUSU WELFARE DIRECTOR </span>
+
             </div>
 
         </div>
@@ -2481,14 +2622,23 @@
     <div id="loginModal" class="modal">
         <div class="modal-content">
             <span class="close-modal" onclick="closeLoginModal()">&times;</span>
-            <img src="https://i.ibb.co/nMzjGCkH/images-7.jpg" alt="Logo 1" class="logo-item">
-            <img src="https://i.ibb.co/hxK7Y2PR/Screenshot-20251218-084341-Whats-App.jpg" alt="Logo 2"
-                class="logo-item">
-            <img src="https://i.ibb.co/qY1HQt95/1000034835-removebg-preview.png" alt="Logo 3" class="logo-item">
-            <img src="https://i.ibb.co/p6N1DkkT/1000098990-removebg-preview.png" alt="Logo 4" class="logo-item">
 
             <div class="login-container">
-                <h2 class="modal-title">Welcome to Swift</h2>
+                <!-- Partner Logos Section -->
+                <div class="modal-logos-container">
+                    <img src="https://i.ibb.co/nMzjGCkH/images-7.jpg" alt="Partner Logo 1" class="modal-logo"
+                        title="Partner">
+                    <img src="https://i.ibb.co/qY1HQt95/1000034835-removebg-preview.png" alt="Rewarder Logo"
+                        class="modal-logo" title="Rewarder">
+                    <img src="https://i.ibb.co/p6N1DkkT/1000098990-removebg-preview.png" alt="Partner Logo 2"
+                        class="modal-logo" title="Partner">
+                    <img src="https://i.ibb.co/HMbBMrF/IMG-20251221-WA0031.jpg" alt="Partner Logo 3" class="modal-logo"
+                        title="Partner">
+                </div>
+
+                <h2 class="modal-title">Welcome to SSN</h2>
+                <p class="modal-subtitle">Swift Student News</p>
+
                 <p class="modal-subtitle">Sign in to continue</p>
 
                 <form id="loginForm" class="auth-form">
@@ -2570,11 +2720,13 @@
                         class="header-logo" title="Rewarder">
                     <img src="https://i.ibb.co/p6N1DkkT/1000098990-removebg-preview.png" alt="Logo 4"
                         class="header-logo" title="Partner">
+                    <img src="https://i.ibb.co/HMbBMrF/IMG-20251221-WA0031.jpg" alt="Logo 5" class="header-logo"
+                        title="Partner">
                 </div>
 
                 <div class="logo-section">
                     <h1 class="logo">Swift</h1>
-                    <span class="logo-tagline">Student Union News</span>
+                    <span class="logo-tagline">Student News</span>
                 </div>
 
                 <nav class="main-nav">
@@ -3846,18 +3998,6 @@
             }
         }
 
-        // ===================================
-        // Admin Functions
-        // ===================================
-
-        function toggleAdminView() {
-            if (currentView === 'user') {
-                // Redirect to admin dashboard
-                window.location.href = 'admin-login.html';
-            } else {
-                setView('user');
-            }
-        }
 
         function setView(view) {
             currentView = view;
