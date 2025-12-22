@@ -3889,6 +3889,16 @@
                     </div>
                     <h3 class="news-title">${news.title}</h3>
                     <p class="news-excerpt">${excerpt}</p>
+                    ${news.attachedMedia && news.attachedMedia.length > 0 ? `
+                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 0.5rem; margin: 0.75rem 0; padding: 0.75rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+                            ${news.attachedMedia.slice(0, 6).map(media => `
+                                <div style="position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden; cursor: pointer; background: var(--bg-secondary); border: 1px solid var(--border);" onclick="event.stopPropagation(); openMediaPreviewFromCard('${media.url}', '${media.type}')">
+                                    ${media.type === 'image' ? `<img src="${media.url}" style="width: 100%; height: 100%; object-fit: cover;">` : media.type === 'video' ? `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.5);"><span style="font-size: 1.2rem;">▶️</span></div>` : `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;"><span style="font-size: 1.2rem;">🔗</span></div>`}
+                                </div>
+                            `).join('')}
+                            ${news.attachedMedia.length > 6 ? `<div style="aspect-ratio: 1; border-radius: 6px; background: var(--bg-secondary); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text-secondary); font-weight: 600; font-size: 0.8rem;">+${news.attachedMedia.length - 6}</div>` : ''}
+                        </div>
+                    ` : ''}
                     <div class="news-card-footer">
                         <div class="news-stats">
                             <span class="stat-item">
@@ -4009,6 +4019,36 @@
                 ` : `
                     <img src="${news.mediaUrl}" alt="${news.title}" style="width: 100%; max-height: 500px; object-fit: cover;">
                 `}
+            </div>
+        ` : ''}
+        
+        ${news.attachedMedia && news.attachedMedia.length > 0 ? `
+            <div style="margin: 2rem 0; padding: 1.5rem; background: var(--bg-secondary); border-radius: 12px; border: 1px solid var(--border);">
+                <h4 style="margin: 0 0 1rem 0; color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem;">
+                    <span>📎</span> 
+                    Attachments (${news.attachedMedia.length})
+                </h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 1rem;">
+                    ${news.attachedMedia.map(media => `
+                        <div style="position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden; cursor: pointer; background: var(--bg-tertiary); border: 1px solid var(--border); transition: all 0.3s ease;" 
+                             onmouseover="this.style.boxShadow='0 0 10px var(--primary)'" 
+                             onmouseout="this.style.boxShadow='none'"
+                             onclick="openMediaPreviewFromCard('${media.url}', '${media.type}')">
+                            ${media.type === 'image' ? `
+                                <img src="${media.url}" style="width: 100%; height: 100%; object-fit: cover;">
+                            ` : media.type === 'video' ? `
+                                <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(0,0,0,0.4), rgba(0,0,0,0.6));">
+                                    <span style="font-size: 2.5rem;">▶️</span>
+                                </div>
+                            ` : `
+                                <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 0.5rem;">
+                                    <span style="font-size: 2rem;">🔗</span>
+                                    <span style="font-size: 0.7rem; color: var(--text-muted); text-align: center; padding: 0 0.5rem;">Link</span>
+                                </div>
+                            `}
+                        </div>
+                    `).join('')}
+                </div>
             </div>
         ` : ''}
         
@@ -5923,6 +5963,56 @@
                 }, 20500);
             }
         });
+
+        // ====================================
+        // Media Preview Function
+        // ====================================
+        function openMediaPreviewFromCard(url, type) {
+            if (type === 'link') {
+                window.open(url, '_blank');
+                return;
+            }
+
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.95);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 6000;
+                cursor: pointer;
+                padding: 1rem;
+            `;
+            
+            if (type === 'image') {
+                modal.innerHTML = `
+                    <div style="position: relative; max-width: 90vw; max-height: 90vh;">
+                        <img src="${url}" style="max-width: 100%; max-height: 100%; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,0.8);">
+                        <button onclick="this.closest('div').parentElement.remove()" style="position: absolute; top: 1rem; right: 1rem; background: rgba(0,0,0,0.7); color: white; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center;">×</button>
+                    </div>
+                `;
+            } else if (type === 'video') {
+                modal.innerHTML = `
+                    <div style="position: relative; max-width: 90vw; max-height: 90vh;">
+                        <video src="${url}" controls style="max-width: 100%; max-height: 100%; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,0.8);"></video>
+                        <button onclick="this.closest('div').parentElement.remove()" style="position: absolute; top: 1rem; right: 1rem; background: rgba(0,0,0,0.7); color: white; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center;">×</button>
+                    </div>
+                `;
+            }
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+
+            document.body.appendChild(modal);
+        }
     </script>
 </body>
 
